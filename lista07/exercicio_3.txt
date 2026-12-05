@@ -1,0 +1,39 @@
+declare Maquinas registro (
+    numero_maquina numerico,
+    numero_de_pecas numerico,
+)
+declare tipo_arqprod arquivo composto Maquinas
+
+algoritmo
+    declare aux Maquinas
+    declare geral, m[3] tipo_arqprod
+    declare i numerico
+
+    abra geral
+    para i <- 1 até 18 faça passo 1
+    inicio
+        leia aux.numero_maquina
+        leia aux.numero_de_pecas
+        guarde geral, aux
+        avance geral
+    fim
+    fecha geral
+
+    abra geral
+    para i <- 1 até 3 faça passo 1
+    inicio
+        abra m[i]
+    fim
+
+    enquanto não fda geral faça
+        copie geral, aux
+        guarde  m[aux.numero_maquina], aux
+        avance m[aux.numero_maquina]
+        avance geral
+    fim
+    
+    fecha geral
+    para i <- até 3 faça passo 1
+        fecha m[i]
+    fim
+fim algoritmo

@@ -1,0 +1,34 @@
+declare Pessoa registro (
+    nome literal
+    altura numerico
+)
+
+algoritmo
+    declare pessoas[3] Pessoa
+    declare maior_pessoa, menor_pessoa literal
+    declare i, media, soma_alturas, menor_altura, maior_altura numerico
+    
+    menor_altura <- 100
+    maior_altura <- 0
+    soma_alturas <- 0
+
+    para i <- 1 até 3 faça passo 1
+    inicio
+        leia pessoas[i].nome, pessoas[i].altura
+        soma_alturas = pessoas[i].altura + soma_alturas
+    fim
+
+    media <- soma_alturas / 3
+
+    para i <- 1 até 3 faça passo 1
+    inicio
+        se pessoas[i].altura > maior_altura
+            maior_altura <- pessoas[i].altura
+            maior_pessoa <- pessoas[i].nome
+        fim
+
+        se pessoas[i].altura < menor_altura
+            menor_altura <- pessoas[i].altura
+            menor_pessoa <- pessoas[i].nome
+        fim
+    fim

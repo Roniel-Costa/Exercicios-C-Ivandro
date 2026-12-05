@@ -1,0 +1,69 @@
+declare Itens registro (
+    nome literal
+    descrição literal
+    quantidade numerico
+    marca literal
+    local literal
+)
+declare tipo_arqitens arquivo composto Itens
+
+algoritmo
+    declare aux Itens
+    declare almoxarifado tipo_arqitens
+    declare i, opcao numerico
+    declare nome_eliminar, nome_editar literal
+
+    abra almoxarifado
+    caso (opcao)
+        igual 1 então 
+            leia aux.nome, aux.descrição, aux.quantidade, aux.marca, aux.local
+
+            repita
+                avance almoxarifado
+            ate fda almoxarifado
+
+            guarde almoxarifado, aux
+
+            fim
+        
+        igual 2 então
+            leia nome_eliminar
+            enquanto nome_eliminar ≠ aux.nome e (não fda almoxarifado) faça
+                avance almoxarifado
+                copie almoxarifado, aux
+            fim
+
+            se aux.nome = nome_eliminar então
+            inicio
+                elimine almoxarifado
+            fim
+            
+            senão escreva "item não encontrado"
+
+            fim
+
+        igual 3 então inicio
+            leia nome_editar
+                enquanto nome_editar ≠ aux.nome e (não fda almoxarifado) faça
+                    avance almoxarifado
+                    copie almoxarifado, aux
+                fim
+
+                se aux.nome = nome_editar então
+                inicio
+                    leia aux.nome, aux.descrição, aux.quantidade, aux.marca, aux.local
+                    guarde almoxarifado, aux
+                fim
+                
+                senão escreva "item não encontrado"
+
+                fim
+    fim
+
+    fecha almoxarifado
+fim algoritmo
+
+
+            
+            
+        

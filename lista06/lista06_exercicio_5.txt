@@ -1,0 +1,47 @@
+algoritmo
+   declare AG[10] registro (NOME, ENDERECO, TELEFONE literal)
+   declare i, j, op, achou numérico
+           procurado, aN, aE, aT literal
+   repita
+      escreva "1-Cadastrar 2-Pesquisar 3-Classificar 4-Apresentar 0-Sair"
+      leia op
+      caso op
+      início
+         igual 1 então
+            para i ← 1 até 10 faça passo 1
+               leia AG[i].NOME, AG[i].ENDERECO, AG[i].TELEFONE
+         igual 2 então início
+            leia procurado
+            achou ← 0
+            para i ← 1 até 10 faça passo 1
+               se AG[i].NOME = procurado
+                  então início
+                     escreva AG[i].NOME, AG[i].ENDERECO, AG[i].TELEFONE
+                     achou ← 1
+                  fim
+            se achou = 0
+               então escreva "Registro não encontrado"
+         fim
+         igual 3 então
+            para i ← 1 até 9 faça passo 1
+               para j ← 1 até 10 - i faça passo 1
+                  se AG[j].NOME > AG[j + 1].NOME
+                     então início
+                        aN ← AG[j].NOME
+                        aE ← AG[j].ENDERECO
+                        aT ← AG[j].TELEFONE
+                        AG[j].NOME ← AG[j + 1].NOME
+                        AG[j].ENDERECO ← AG[j + 1].ENDERECO
+                        AG[j].TELEFONE ← AG[j + 1].TELEFONE
+                        AG[j + 1].NOME ← aN
+                        AG[j + 1].ENDERECO ← aE
+                        AG[j + 1].TELEFONE ← aT
+                     fim
+         igual 4 então
+            para i ← 1 até 10 faça passo 1
+               escreva AG[i].NOME, AG[i].ENDERECO, AG[i].TELEFONE
+         igual 0 então escreva "Encerrando..."
+         senão escreva "Opção inválida"
+      fim
+   até op = 0
+fim algoritmo

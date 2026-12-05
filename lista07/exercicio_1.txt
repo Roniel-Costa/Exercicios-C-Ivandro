@@ -1,29 +1,32 @@
+declare Pessoas registro (
+    nome literal
+    apelido literal
+    numero_de_celular numérico
+    numero_comercial numérico
+)
+declare Contato arquivo composto Pessoas
+
 algoritmo
-    declare pessoas registro (
-        nome literal,
-        apelido literal,
-        número_de_celular numérico,
-        número_comercial numérico,
-    )
-    declare arq_pessoas arquivo composto pessoas
+    declare aux Pessoas
+    declare Agenda Contato
+    declare opcao literal
 
-    declare escolha literal
-
-    leia escolha
+    abra Agenda
+    enquanto não fda Agenda faça
+        avance Agenda
+    fim
 
     repita
-        avance pessoas
-    até fda pessoas
+        leia aux.nome
+        leia aux.apelido
+        leia aux.numero_de_celular
+        leia aux.numero_comercial
 
-    leia pessoas.nome
-    leia pessoas.apelido
-    leia pessoas.número_de_celular
-    leia pessoas.número_comercial
-    
-    guarde pessoas
-    fecha pessoas
+        guarde Agenda, aux
+        avance agenda
 
-    leia escolha
-    
-    até escolha ≠ "Sim"
+        leia opcao
+    até (opcao = "n")
+
+    fecha Agenda
 fim algoritmo

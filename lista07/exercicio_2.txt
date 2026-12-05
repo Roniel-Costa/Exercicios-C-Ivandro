@@ -1,0 +1,51 @@
+declare entrevistados registro (
+    nome literal,
+    sexo literal,
+    data_de_nascimento[3] numérico,
+    status literal,
+)
+declare arqv_entrevistados arquivo composto entrevistados
+
+algoritmo
+
+    declare aux entrevistados
+    declare Dados arqv_entrevistados
+    declare data_atual[3]
+
+    abra Dados
+    repita 
+        avance Dados
+    até fda Dados
+
+    leia aux.nome
+    leia aux.sexo
+
+    para i = 1 até 3 faça passo 1
+    início
+        leia aux.data_de_nascimento[i]
+    fim
+
+    para i = 1 até 3 faça passo 1
+    início
+        leia data_atual[i]
+    fim
+    
+    se data_atual[3] - entrevistados.data_de_nascimento[3] = 18
+        se data_atual[2] = entrevistados.data_de_nascimento[2]
+            se data_atual[1] > entrevistados.data_de_nascimento[1] ou data_atual[1] = entrevistados.data_de_nascimento[1]
+                entrevistados.status <- "Maior de idade"
+        senão se data_atual[2] < entrevistados.data_de_nascimento[2]
+                entrevistados.status <- "Menor de idade"
+        senão se data_atual[2] > entrevistados.data_de_nascimento[2]
+                entrevistados.status <- "Maior de idade"
+    
+    se data_atual[3] < entrevistados.data_de_nascimento[3]
+        entrevistados.status <- "Menor de idade"
+
+    se data_atual[3] > entrevistados.data_de_nascimento[3]
+        entrevistados.status <- "Maior de idade"
+
+    guarde Dados, aux
+    fecha Dados
+
+    fim algoritmo

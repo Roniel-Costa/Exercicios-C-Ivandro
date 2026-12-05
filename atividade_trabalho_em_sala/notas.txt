@@ -1,0 +1,3 @@
+Joao 8.5
+Maria 9.0
+Pedro 7.2
